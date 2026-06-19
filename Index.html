@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Studi Teknik Elektro UNSRAT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="logo_unsrat.png" alt="Logo UNSRAT">
+            <div class="logo-text">
+                <h2>Teknik Elektro UNSRAT</h2>
+                <p>Fakultas Teknik Universitas Sam Ratulangi</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="page/profile.html">Profil</a></li>
+            <li><a href="page/dosen.html">Dosen</a></li>
+            <li><a href="page/berita.html">Berita</a></li>
+            <li><a href="page/galeri.html">Galeri</a></li>
+            <li><a href="page/kontak.html">Kontak</a></li>
+        </ul>
+        <div class="header-right">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cari informasi...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <a href="https://inspire.unsrat.ac.id/login" class="btn-login" target="_blank">INSPIRE PORTAL</a>
+        </div>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="slides fade active"><img src="UNSRAT1.jpeg" alt=""></div>
+    <div class="slides fade"><img src="pscsjr.jpeg" alt="p"></div>
+    <div class="slides fade"><img src="UNSRAT2.jpeg" alt=""></div>
+    <div class="overlay">
+        <div class="hero-content">
+            <h1 id="hero-judul"></h1>
+            <p id="hero-deskripsi"></p>
+            <a href="page/profile.html" class="btn-hero" id="hero-btn"></a>
+        </div>
+    </div>
+    <a class="prev">&#10094;</a>
+    <a class="next">&#10095;</a>
+</section>
+
+<section class="welcome">
+    <div class="container">
+        <h2 id="tentang-judul"></h2>
+        <p id="tentang-isi"></p>
+        <div class="vision-box">
+            <h3>Visi</h3>
+            <p id="beranda-visi"></p>
+        </div>
+        <div class="vision-box">
+            <h3>Misi</h3>
+            <ul id="beranda-misi"></ul>
+        </div>
+    </div>
+</section>
+
+<section class="social-media">
+    <div class="container">
+        <h2>Ikuti Kami</h2>
+        <p>Dapatkan informasi terbaru mengenai kegiatan dan pengumuman Program Studi Teknik Elektro UNSRAT.</p>
+        <div class="social-icons">
+            <a id="link-instagram" href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a id="link-facebook"  href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a id="link-youtube"   href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a id="link-linkedin"  href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h3>Teknik Elektro UNSRAT</h3>
+            <p>Fakultas Teknik Universitas Sam Ratulangi</p>
+            <p id="footer-alamat"></p>
+        </div>
+        <div class="footer-section">
+            <h3>Menu</h3>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="page/profile.html">Profil</a></li>
+                <li><a href="page/dosen.html">Dosen</a></li>
+                <li><a href="page/berita.html">Berita</a></li>
+                <li><a href="page/galeri.html">Galeri</a></li>
+                <li><a href="page/kontak.html">Kontak</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Kontak</h3>
+            <p>Email: <span id="footer-email"></span></p>
+            <p>Telepon: <span id="footer-telp"></span></p>
+            <p>Portal INSPIRE:</p>
+            <a href="https://inspire.unsrat.ac.id/login" target="_blank" class="footer-link">inspire.unsrat.ac.id</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Program Studi Teknik Elektro Universitas Sam Ratulangi. Seluruh hak cipta dilindungi.</p>
+    </div>
+</footer>
+
+<!-- TOMBOL & PANEL ADMIN MENGAMBANG -->
+<button id="btn-admin-mode" onclick="gantiModeAkses()" class="btn-admin-float"> Admin</button>
+
+<div id="panel-admin" class="admin-panel admin-panel-float">
+    <h3>⚙️ Panel Admin — Beranda</h3>
+    <div class="admin-tabs">
+        <button class="admin-tab active" onclick="bukaTab('tab-hero',this)">Hero</button>
+        <button class="admin-tab" onclick="bukaTab('tab-tentang',this)">Tentang</button>
+        <button class="admin-tab" onclick="bukaTab('tab-visi',this)">Visi & Misi</button>
+        <button class="admin-tab" onclick="bukaTab('tab-sosmed',this)">Sosmed</button>
+        <button class="admin-tab" onclick="bukaTab('tab-kontak',this)">Kontak</button>
+    </div>
+
+    <div id="tab-hero" class="admin-tab-content aktif">
+        <div class="form-grup"><label>Judul Hero</label><input type="text" id="edit-hero-judul"></div>
+        <div class="form-grup"><label>Deskripsi</label><textarea id="edit-hero-deskripsi" rows="3"></textarea></div>
+        <div class="form-grup"><label>Teks Tombol</label><input type="text" id="edit-hero-btn"></div>
+        <button onclick="simpanHero()" class="btn-aksi btn-simpan">💾 Simpan</button>
+    </div>
+
+    <div id="tab-tentang" class="admin-tab-content">
+        <div class="form-grup"><label>Judul Bagian</label><input type="text" id="edit-tentang-judul"></div>
+        <div class="form-grup"><label>Isi Paragraf</label><textarea id="edit-tentang-isi" rows="4"></textarea></div>
+        <button onclick="simpanTentang()" class="btn-aksi btn-simpan">💾 Simpan</button>
+    </div>
+
+    <div id="tab-visi" class="admin-tab-content">
+        <div class="form-grup"><label>Visi</label><textarea id="edit-visi" rows="3"></textarea></div>
+        <div class="form-grup"><label>Misi (satu baris = satu poin)</label><textarea id="edit-misi" rows="6"></textarea></div>
+        <button onclick="simpanVisiMisi()" class="btn-aksi btn-simpan">💾 Simpan</button>
+    </div>
+
+    <div id="tab-sosmed" class="admin-tab-content">
+        <div class="form-grup"><label>Instagram</label><input type="text" id="edit-instagram"></div>
+        <div class="form-grup"><label>Facebook</label><input type="text" id="edit-facebook"></div>
+        <div class="form-grup"><label>YouTube</label><input type="text" id="edit-youtube"></div>
+        <div class="form-grup"><label>LinkedIn</label><input type="text" id="edit-linkedin"></div>
+        <button onclick="simpanSosmed()" class="btn-aksi btn-simpan">💾 Simpan</button>
+    </div>
+
+    <div id="tab-kontak" class="admin-tab-content">
+        <div class="form-grup"><label>Email</label><input type="text" id="edit-email"></div>
+        <div class="form-grup"><label>Telepon</label><input type="text" id="edit-telepon"></div>
+        <div class="form-grup"><label>Alamat</label><textarea id="edit-alamat" rows="3"></textarea></div>
+        <button onclick="simpanKontak()" class="btn-aksi btn-simpan">💾 Simpan</button>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+<script src="js/admin.js"></script>
+<script>
+function muatKonten() {
+    const b  = getData("beranda") || defaultData.beranda;
+    const kt = getData("kontak")  || defaultData.kontak;
+    document.getElementById("hero-judul").innerText     = b.hero.judul;
+    document.getElementById("hero-deskripsi").innerText = b.hero.deskripsi;
+    document.getElementById("hero-btn").innerText       = b.hero.btnTeks;
+    document.getElementById("tentang-judul").innerText  = b.tentang.judul;
+    document.getElementById("tentang-isi").innerText    = b.tentang.isi;
+    document.getElementById("beranda-visi").innerText   = b.visi;
+    const misiEl = document.getElementById("beranda-misi");
+    misiEl.innerHTML = "";
+    b.misi.forEach(m => { const li = document.createElement("li"); li.innerText = m; misiEl.appendChild(li); });
+    document.getElementById("link-instagram").href = b.sosmed.instagram;
+    document.getElementById("link-facebook").href  = b.sosmed.facebook;
+    document.getElementById("link-youtube").href   = b.sosmed.youtube;
+    document.getElementById("link-linkedin").href  = b.sosmed.linkedin;
+    document.getElementById("footer-email").innerText  = kt.email;
+    document.getElementById("footer-telp").innerText   = kt.telepon;
+    document.getElementById("footer-alamat").innerText = kt.alamat;
+}
+
+function isiFormAdmin() {
+    const b  = getData("beranda") || defaultData.beranda;
+    const kt = getData("kontak")  || defaultData.kontak;
+    document.getElementById("edit-hero-judul").value     = b.hero.judul;
+    document.getElementById("edit-hero-deskripsi").value = b.hero.deskripsi;
+    document.getElementById("edit-hero-btn").value       = b.hero.btnTeks;
+    document.getElementById("edit-tentang-judul").value  = b.tentang.judul;
+    document.getElementById("edit-tentang-isi").value    = b.tentang.isi;
+    document.getElementById("edit-visi").value           = b.visi;
+    document.getElementById("edit-misi").value           = b.misi.join("\n");
+    document.getElementById("edit-instagram").value      = b.sosmed.instagram;
+    document.getElementById("edit-facebook").value       = b.sosmed.facebook;
+    document.getElementById("edit-youtube").value        = b.sosmed.youtube;
+    document.getElementById("edit-linkedin").value       = b.sosmed.linkedin;
+    document.getElementById("edit-email").value          = kt.email;
+    document.getElementById("edit-telepon").value        = kt.telepon;
+    document.getElementById("edit-alamat").value         = kt.alamat;
+}
+
+function simpanHero() {
+    if (!statusAdmin) return;
+    const b = getData("beranda") || defaultData.beranda;
+    b.hero.judul     = document.getElementById("edit-hero-judul").value.trim();
+    b.hero.deskripsi = document.getElementById("edit-hero-deskripsi").value.trim();
+    b.hero.btnTeks   = document.getElementById("edit-hero-btn").value.trim();
+    setData("beranda", b); muatKonten(); alert("✅ Hero disimpan!");
+}
+function simpanTentang() {
+    if (!statusAdmin) return;
+    const b = getData("beranda") || defaultData.beranda;
+    b.tentang.judul = document.getElementById("edit-tentang-judul").value.trim();
+    b.tentang.isi   = document.getElementById("edit-tentang-isi").value.trim();
+    setData("beranda", b); muatKonten(); alert("✅ Tentang disimpan!");
+}
+function simpanVisiMisi() {
+    if (!statusAdmin) return;
+    const b = getData("beranda") || defaultData.beranda;
+    b.visi = document.getElementById("edit-visi").value.trim();
+    b.misi = document.getElementById("edit-misi").value.split("\n").map(m=>m.trim()).filter(m=>m!=="");
+    setData("beranda", b); muatKonten(); alert("✅ Visi & Misi disimpan!");
+}
+function simpanSosmed() {
+    if (!statusAdmin) return;
+    const b = getData("beranda") || defaultData.beranda;
+    b.sosmed.instagram = document.getElementById("edit-instagram").value.trim();
+    b.sosmed.facebook  = document.getElementById("edit-facebook").value.trim();
+    b.sosmed.youtube   = document.getElementById("edit-youtube").value.trim();
+    b.sosmed.linkedin  = document.getElementById("edit-linkedin").value.trim();
+    setData("beranda", b); muatKonten(); alert("✅ Sosmed disimpan!");
+}
+function simpanKontak() {
+    if (!statusAdmin) return;
+    const kt = getData("kontak") || defaultData.kontak;
+    kt.email   = document.getElementById("edit-email").value.trim();
+    kt.telepon = document.getElementById("edit-telepon").value.trim();
+    kt.alamat  = document.getElementById("edit-alamat").value.trim();
+    setData("kontak", kt); muatKonten(); alert("✅ Kontak disimpan!");
+}
+
+muatKonten();
+</script>
+</body>
+</html>
